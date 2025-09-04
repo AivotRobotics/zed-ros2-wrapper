@@ -2020,10 +2020,13 @@ void ZedCamera::initPublishers()
     get_logger(),
     "Advertised on topic: " << mPubHeartbeatStatus->get_topic_name());
   // <---- Heartbeat Status publisher
+  
+  rclcpp::QoS img_qos = rclcpp::SensorDataQoS();  // BestEffort + Volatile baseline
+  img_qos.keep_last(5).best_effort();
 
   // ----> Camera publishers
   mPubRgb = image_transport::create_camera_publisher(
-    this, rgb_topic, mQos.get_rmw_qos_profile());
+    this, rgb_topic, img_qos.get_rmw_qos_profile());
   RCLCPP_INFO_STREAM(
     get_logger(),
     "Advertised on topic: " << mPubRgb.getTopic());
@@ -2031,7 +2034,7 @@ void ZedCamera::initPublishers()
     get_logger(),
     "Advertised on topic: " << mPubRgb.getInfoTopic());
   mPubRgbGray = image_transport::create_camera_publisher(
-    this, rgb_gray_topic, mQos.get_rmw_qos_profile());
+    this, rgb_gray_topic, img_qos.get_rmw_qos_profile());
   RCLCPP_INFO_STREAM(
     get_logger(),
     "Advertised on topic: " << mPubRgbGray.getTopic());
@@ -2039,7 +2042,7 @@ void ZedCamera::initPublishers()
     get_logger(),
     "Advertised on topic: " << mPubRgbGray.getInfoTopic());
   mPubRawRgb = image_transport::create_camera_publisher(
-    this, rgb_raw_topic, mQos.get_rmw_qos_profile());
+    this, rgb_raw_topic, img_qos.get_rmw_qos_profile());
   RCLCPP_INFO_STREAM(
     get_logger(),
     "Advertised on topic: " << mPubRawRgb.getTopic());
@@ -2047,7 +2050,7 @@ void ZedCamera::initPublishers()
     get_logger(),
     "Advertised on topic: " << mPubRawRgb.getInfoTopic());
   mPubRawRgbGray = image_transport::create_camera_publisher(
-    this, rgb_raw_gray_topic, mQos.get_rmw_qos_profile());
+    this, rgb_raw_gray_topic, img_qos.get_rmw_qos_profile());
   RCLCPP_INFO_STREAM(
     get_logger(),
     "Advertised on topic: " << mPubRawRgbGray.getTopic());
@@ -2055,7 +2058,7 @@ void ZedCamera::initPublishers()
     get_logger(),
     "Advertised on topic: " << mPubRawRgbGray.getInfoTopic());
   mPubLeft = image_transport::create_camera_publisher(
-    this, left_topic, mQos.get_rmw_qos_profile());
+    this, left_topic, img_qos.get_rmw_qos_profile());
   RCLCPP_INFO_STREAM(
     get_logger(),
     "Advertised on topic: " << mPubLeft.getTopic());
@@ -2063,7 +2066,7 @@ void ZedCamera::initPublishers()
     get_logger(),
     "Advertised on topic: " << mPubLeft.getInfoTopic());
   mPubLeftGray = image_transport::create_camera_publisher(
-    this, left_gray_topic, mQos.get_rmw_qos_profile());
+    this, left_gray_topic, img_qos.get_rmw_qos_profile());
   RCLCPP_INFO_STREAM(
     get_logger(),
     "Advertised on topic: " << mPubLeftGray.getTopic());
@@ -2071,7 +2074,7 @@ void ZedCamera::initPublishers()
     get_logger(),
     "Advertised on topic: " << mPubLeftGray.getInfoTopic());
   mPubRawLeft = image_transport::create_camera_publisher(
-    this, left_raw_topic, mQos.get_rmw_qos_profile());
+    this, left_raw_topic, img_qos.get_rmw_qos_profile());
   RCLCPP_INFO_STREAM(
     get_logger(),
     "Advertised on topic: " << mPubRawLeft.getTopic());
@@ -2079,7 +2082,7 @@ void ZedCamera::initPublishers()
     get_logger(),
     "Advertised on topic: " << mPubRawLeft.getInfoTopic());
   mPubRawLeftGray = image_transport::create_camera_publisher(
-    this, left_raw_gray_topic, mQos.get_rmw_qos_profile());
+    this, left_raw_gray_topic, img_qos.get_rmw_qos_profile());
   RCLCPP_INFO_STREAM(
     get_logger(),
     "Advertised on topic: " << mPubRawLeftGray.getTopic());
@@ -2087,7 +2090,7 @@ void ZedCamera::initPublishers()
     get_logger(),
     "Advertised on topic: " << mPubRawLeftGray.getInfoTopic());
   mPubRight = image_transport::create_camera_publisher(
-    this, right_topic, mQos.get_rmw_qos_profile());
+    this, right_topic, img_qos.get_rmw_qos_profile());
   RCLCPP_INFO_STREAM(
     get_logger(),
     "Advertised on topic: " << mPubRight.getTopic());
@@ -2095,7 +2098,7 @@ void ZedCamera::initPublishers()
     get_logger(),
     "Advertised on topic: " << mPubRight.getInfoTopic());
   mPubRightGray = image_transport::create_camera_publisher(
-    this, right_gray_topic, mQos.get_rmw_qos_profile());
+    this, right_gray_topic, img_qos.get_rmw_qos_profile());
   RCLCPP_INFO_STREAM(
     get_logger(),
     "Advertised on topic: " << mPubRightGray.getTopic());
@@ -2103,7 +2106,7 @@ void ZedCamera::initPublishers()
     get_logger(),
     "Advertised on topic: " << mPubRightGray.getInfoTopic());
   mPubRawRight = image_transport::create_camera_publisher(
-    this, right_raw_topic, mQos.get_rmw_qos_profile());
+    this, right_raw_topic, img_qos.get_rmw_qos_profile());
   RCLCPP_INFO_STREAM(
     get_logger(),
     "Advertised on topic: " << mPubRawRight.getTopic());
@@ -2111,7 +2114,7 @@ void ZedCamera::initPublishers()
     get_logger(),
     "Advertised on topic: " << mPubRawRight.getInfoTopic());
   mPubRawRightGray = image_transport::create_camera_publisher(
-    this, right_raw_gray_topic, mQos.get_rmw_qos_profile());
+    this, right_raw_gray_topic, img_qos.get_rmw_qos_profile());
   RCLCPP_INFO_STREAM(
     get_logger(),
     "Advertised on topic: " << mPubRawRightGray.getTopic());
@@ -2120,7 +2123,7 @@ void ZedCamera::initPublishers()
 
   if (!mDepthDisabled) {
     mPubDepth = image_transport::create_camera_publisher(
-      this, depth_topic, mQos.get_rmw_qos_profile());
+      this, depth_topic, img_qos.get_rmw_qos_profile());
     RCLCPP_INFO_STREAM(
       get_logger(),
       "Advertised on topic: " << mPubDepth.getTopic());
@@ -2135,7 +2138,7 @@ void ZedCamera::initPublishers()
 
     if (mAutoRoiEnabled || mManualRoiEnabled) {
       mPubRoiMask = image_transport::create_camera_publisher(
-        this, mRoiMaskTopic, mQos.get_rmw_qos_profile());
+        this, mRoiMaskTopic, img_qos.get_rmw_qos_profile());
       RCLCPP_INFO_STREAM(
         get_logger(),
         "Advertised on topic: " << mPubRoiMask.getTopic());
@@ -2144,13 +2147,13 @@ void ZedCamera::initPublishers()
 
   mPubStereo = image_transport::create_publisher(
     this, stereo_topic,
-    mQos.get_rmw_qos_profile());
+    img_qos.get_rmw_qos_profile());
   RCLCPP_INFO_STREAM(
     get_logger(),
     "Advertised on topic: " << mPubStereo.getTopic());
   mPubRawStereo = image_transport::create_publisher(
     this, stereo_raw_topic,
-    mQos.get_rmw_qos_profile());
+    img_qos.get_rmw_qos_profile());
   RCLCPP_INFO_STREAM(
     get_logger(),
     "Advertised on topic: " << mPubRawStereo.getTopic());
@@ -2159,11 +2162,11 @@ void ZedCamera::initPublishers()
   if (!mDepthDisabled) {
     // ----> Depth publishers
     mPubConfMap =
-      create_publisher<sensor_msgs::msg::Image>(conf_map_topic, mQos);
+      create_publisher<sensor_msgs::msg::Image>(conf_map_topic, img_qos);
     RCLCPP_INFO_STREAM(
       get_logger(), "Advertised on topic: " << mPubConfMap->get_topic_name());
     mPubDisparity = create_publisher<stereo_msgs::msg::DisparityImage>(
-      disparity_topic, mQos, mPubOpt);
+      disparity_topic, img_qos, mPubOpt);
     RCLCPP_INFO_STREAM(
       get_logger(), "Advertised on topic: "
         << mPubDisparity->get_topic_name());
